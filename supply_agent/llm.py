@@ -58,7 +58,9 @@ class Gateway:
     calls: list[CallRecord] = field(default_factory=list)
 
     def __post_init__(self):
-        self._client = anthropic.Anthropic(max_retries=3, timeout=120.0) if self.mode != "replay" else None
+        # strip(): a key exported with a trailing newline produces an illegal HTTP header
+        key = (os.environ.get("ANTHROPIC_API_KEY") or "").strip() or None
+        self._client = anthropic.Anthropic(api_key=key, max_retries=3, timeout=120.0) if self.mode != "replay" else None
         CASSETTE_DIR.mkdir(parents=True, exist_ok=True)
 
     @staticmethod
