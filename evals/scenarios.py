@@ -157,8 +157,8 @@ def generate(seed: int = 11, n_target: int = 60) -> list[Case]:
         _, first, short, plan = _ground_truth(world, po.sku, po.warehouse, changes=[(po.id, "cancel", None)], allow_sub=True, unavailable=unavailable)
         sku_name = world.skus[po.sku].name
         msg = rng.choice([
-            f"Subject: URGENT - production stop {sku_name}\n\nDear partner,\nFollowing a failed QA release on a key ingredient, we have stopped production of {sku_name} for at least four weeks. {po.id} cannot be fulfilled and is cancelled. Other items we produce for you are not affected.",
-            f"Subject: Force majeure notice\n\nHello, a fire at our blending facility means we cannot produce {sku_name} until further notice. Please treat {po.id} as cancelled. We will share a recovery plan next month.",
+            f"Subject: URGENT - production stop {sku_name}\n\nDear partner,\nFollowing a failed QA release on a key ingredient, we have stopped production of {sku_name} for at least four weeks. {po.id} cannot be fulfilled and is cancelled. Your other open orders for this item were produced before the stop and will ship as confirmed; other items are not affected.",
+            f"Subject: Force majeure notice\n\nHello, a fire at our blending facility means we cannot produce {sku_name} until further notice. Please treat {po.id} as cancelled. All other open POs were already packed before the fire and ship as confirmed. We will share a recovery plan next month.",
         ]) + _sig(rng, sup.name)
         exp = Expected("PRODUCTION_STOPPAGE", severity_for(first), po.sku, po.warehouse,
                        [{"po_id": po.id, "field": "status", "new_value": "cancelled"}],
