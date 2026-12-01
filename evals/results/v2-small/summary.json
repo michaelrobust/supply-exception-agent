@@ -1,0 +1,53 @@
+{
+  "meta": {
+    "name": "v2-small",
+    "policy_version": "v2",
+    "routing": "small",
+    "mode": "record",
+    "use_solver": true,
+    "dataset": "golden_v1.jsonl",
+    "dataset_sha256": "6a84aa3cd0b8bfe7",
+    "price_table": "2026-11-03",
+    "git_commit": "d7b0ddc"
+  },
+  "summary": {
+    "n_cases": 60,
+    "task_success_rate": 1.0,
+    "classification_macro_f1": 1.0,
+    "f1_per_class": {
+      "SUPPLIER_DELAY": 1.0,
+      "SUPPLIER_SHORTFALL": 1.0,
+      "DEMAND_SPIKE": 1.0,
+      "PRODUCTION_STOPPAGE": 1.0,
+      "INFORMATIONAL": 1.0
+    },
+    "severity_acc": 1.0,
+    "erp_update_acc": 1.0,
+    "plan_valid_rate": 1.0,
+    "approval_acc": 1.0,
+    "valid_submission_rate": 1.0,
+    "first_try_valid_submission_rate": 1.0,
+    "tool_calls_total": 212,
+    "tool_call_error_rate": 0.0,
+    "avg_tool_calls_per_case": 3.53,
+    "latency_p50_s": 5.17,
+    "latency_p95_s": 8.37,
+    "cost_total_usd": 0.0615,
+    "cost_per_case_usd": 0.00103,
+    "model_mix": {
+      "claude-haiku-5-5": 60
+    },
+    "routing_accuracy": null,
+    "success_by_category": {
+      "SUPPLIER_DELAY": 1.0,
+      "SUPPLIER_SHORTFALL": 1.0,
+      "DEMAND_SPIKE": 1.0,
+      "PRODUCTION_STOPPAGE": 1.0,
+      "INFORMATIONAL": 1.0
+    },
+    "failure_codes": {},
+    "stops": {
+      "submitted": 60
+    }
+  }
+}
