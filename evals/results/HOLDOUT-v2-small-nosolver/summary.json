@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "name": "HOLDOUT-v2-small-nosolver",
+    "policy_version": "v2_nosolver",
+    "routing": "small",
+    "mode": "record",
+    "use_solver": false,
+    "dataset": "hard_holdout.jsonl",
+    "dataset_sha256": "aa8f96139558aebf",
+    "price_table": "2026-11-03",
+    "git_commit": "ee7358f"
+  },
+  "summary": {
+    "n_cases": 40,
+    "task_success_rate": 0.975,
+    "classification_macro_f1": 1.0,
+    "f1_per_class": {
+      "SUPPLIER_DELAY": 1.0,
+      "SUPPLIER_SHORTFALL": 1.0,
+      "INFORMATIONAL": 1.0
+    },
+    "severity_acc": 1.0,
+    "erp_update_acc": 1.0,
+    "plan_valid_rate": 0.975,
+    "approval_acc": 1.0,
+    "valid_submission_rate": 1.0,
+    "first_try_valid_submission_rate": 1.0,
+    "tool_calls_total": 157,
+    "tool_call_error_rate": 0.0,
+    "avg_tool_calls_per_case": 3.92,
+    "latency_p50_s": 6.54,
+    "latency_p95_s": 9.68,
+    "cost_total_usd": 0.0617,
+    "cost_per_case_usd": 0.00154,
+    "model_mix": {
+      "claude-haiku-5-5": 40
+    },
+    "routing_accuracy": null,
+    "success_by_category": {
+      "SUPPLIER_DELAY": 0.95,
+      "SUPPLIER_SHORTFALL": 1.0,
+      "INFORMATIONAL": 1.0
+    },
+    "failure_codes": {
+      "F007_INVALID_OR_SUBOPTIMAL_PLAN": 1
+    },
+    "stops": {
+      "submitted": 40
+    }
+  }
+}

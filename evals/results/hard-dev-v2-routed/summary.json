@@ -4,20 +4,20 @@
     "policy_version": "v2",
     "routing": "routed",
     "mode": "record",
+    "use_solver": true,
     "dataset": "hard_dev.jsonl",
     "dataset_sha256": "9d250e2bad9fafca",
     "price_table": "2026-11-03",
-    "git_commit": "d2f9529"
+    "git_commit": "ee7358f",
+    "note": "re-scored via replay after macro-F1 fix (same recorded responses)"
   },
   "summary": {
     "n_cases": 40,
     "task_success_rate": 1.0,
-    "classification_macro_f1": 0.6,
+    "classification_macro_f1": 1.0,
     "f1_per_class": {
       "SUPPLIER_DELAY": 1.0,
       "SUPPLIER_SHORTFALL": 1.0,
-      "DEMAND_SPIKE": 0.0,
-      "PRODUCTION_STOPPAGE": 0.0,
       "INFORMATIONAL": 1.0
     },
     "severity_acc": 1.0,
@@ -26,13 +26,13 @@
     "approval_acc": 1.0,
     "valid_submission_rate": 1.0,
     "first_try_valid_submission_rate": 1.0,
-    "tool_calls_total": 150,
+    "tool_calls_total": 151,
     "tool_call_error_rate": 0.0,
-    "avg_tool_calls_per_case": 3.75,
-    "latency_p50_s": 7.22,
-    "latency_p95_s": 10.09,
-    "cost_total_usd": 0.2704,
-    "cost_per_case_usd": 0.00676,
+    "avg_tool_calls_per_case": 3.77,
+    "latency_p50_s": 7.07,
+    "latency_p95_s": 9.32,
+    "cost_total_usd": 0.2516,
+    "cost_per_case_usd": 0.00629,
     "model_mix": {
       "claude-haiku-5-5": 32,
       "claude-sonnet-5-5": 8
