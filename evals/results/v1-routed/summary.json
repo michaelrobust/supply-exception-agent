@@ -1,0 +1,59 @@
+{
+  "meta": {
+    "name": "v1-routed",
+    "policy_version": "v1",
+    "routing": "routed",
+    "mode": "record",
+    "dataset": "golden_v1.jsonl",
+    "dataset_sha256": "6a84aa3cd0b8bfe7",
+    "price_table": "2026-11-03",
+    "git_commit": "e944dd3"
+  },
+  "summary": {
+    "n_cases": 60,
+    "task_success_rate": 0.433,
+    "classification_macro_f1": 0.803,
+    "f1_per_class": {
+      "SUPPLIER_DELAY": 0.909,
+      "SUPPLIER_SHORTFALL": 0.8,
+      "DEMAND_SPIKE": 0.737,
+      "PRODUCTION_STOPPAGE": 1.0,
+      "INFORMATIONAL": 0.571
+    },
+    "severity_acc": 0.85,
+    "erp_update_acc": 0.967,
+    "plan_valid_rate": 0.817,
+    "approval_acc": 0.75,
+    "valid_submission_rate": 1.0,
+    "first_try_valid_submission_rate": 1.0,
+    "tool_calls_total": 273,
+    "tool_call_error_rate": 0.0,
+    "avg_tool_calls_per_case": 4.55,
+    "latency_p50_s": 7.01,
+    "latency_p95_s": 15.57,
+    "cost_total_usd": 0.7054,
+    "cost_per_case_usd": 0.01176,
+    "model_mix": {
+      "claude-haiku-5-5": 38,
+      "claude-sonnet-5-5": 22
+    },
+    "routing_accuracy": 0.8,
+    "success_by_category": {
+      "SUPPLIER_DELAY": 0.333,
+      "SUPPLIER_SHORTFALL": 0.667,
+      "DEMAND_SPIKE": 0.333,
+      "PRODUCTION_STOPPAGE": 0.0,
+      "INFORMATIONAL": 1.0
+    },
+    "failure_codes": {
+      "F001_WRONG_CLASSIFICATION": 12,
+      "F009_WRONG_ERP_UPDATE": 2,
+      "F006_WRONG_SEVERITY": 9,
+      "F007_INVALID_OR_SUBOPTIMAL_PLAN": 11,
+      "F014_WRONG_APPROVAL_FLAG": 15
+    },
+    "stops": {
+      "submitted": 60
+    }
+  }
+}
