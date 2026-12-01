@@ -1,0 +1,11 @@
+[project]
+name = "supply-exception-agent"
+version = "0.2.0"
+requires-python = ">=3.11"
+dependencies = ["anthropic>=2.16", "ortools>=9.15", "pydantic>=2.10"]
+
+[tool.setuptools]
+packages = ["supply_agent", "supply_agent.prompts", "evals"]
+
+[tool.setuptools.package-data]
+"supply_agent.prompts" = ["*.md"]
