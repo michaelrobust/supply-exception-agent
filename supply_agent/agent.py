@@ -84,6 +84,7 @@ class AgentConfig:
     max_tool_calls: int = 25
     small_effort: str = "low"
     large_effort: str = "medium"
+    use_solver: bool = True
 
 
 class ExceptionAgent:
@@ -117,6 +118,8 @@ class ExceptionAgent:
 
         box = ToolBox(self.world)
         tools = box.schemas()
+        if not self.cfg.use_solver:
+            tools = [t for t in tools if t["name"] != "optimize_replenishment"]
         messages: list[dict] = [{"role": "user", "content": message}]
         steps: list[Step] = []
         n_tools = n_err = n_submit = 0

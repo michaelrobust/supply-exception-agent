@@ -37,7 +37,8 @@ def pct(xs: list[float], p: float) -> float:
 
 def macro_f1(y_true: list[str], y_pred: list[str | None]) -> tuple[float, dict]:
     per = {}
-    for lab in LABELS:
+    present = [lab for lab in LABELS if lab in set(y_true)]  # macro over classes present in the set
+    for lab in present:
         tp = sum(t == lab and p == lab for t, p in zip(y_true, y_pred))
         fp = sum(t != lab and p == lab for t, p in zip(y_true, y_pred))
         fn = sum(t == lab and p != lab for t, p in zip(y_true, y_pred))
@@ -96,6 +97,7 @@ def main() -> None:
     ap.add_argument("--limit", type=int, default=0)
     ap.add_argument("--only", default="", help="comma-separated case ids")
     ap.add_argument("--workers", type=int, default=6)
+    ap.add_argument("--no-solver", action="store_true", help="ablation: hide optimize_replenishment from the agent")
     args = ap.parse_args()
 
     ds_path = Path(args.dataset)
@@ -106,7 +108,7 @@ def main() -> None:
     if args.limit:
         cases = cases[: args.limit]
     world = build_world()
-    cfg = AgentConfig(policy_version=args.policy, routing=args.routing)
+    cfg = AgentConfig(policy_version=args.policy, routing=args.routing, use_solver=not args.no_solver)
 
     def one(case):
         agent = ExceptionAgent(world, Gateway(mode=args.mode), cfg)
@@ -117,7 +119,7 @@ def main() -> None:
     grades = [grade(world, c, r) for c, r in zip(cases, runs)]
     summary = summarize(cases, runs, grades)
     meta = {
-        "name": args.name, "policy_version": args.policy, "routing": args.routing, "mode": args.mode,
+        "name": args.name, "policy_version": args.policy, "routing": args.routing, "mode": args.mode, "use_solver": not args.no_solver,
         "dataset": ds_path.name, "dataset_sha256": hashlib.sha256(ds_path.read_bytes()).hexdigest()[:16],
         "price_table": PRICE_TABLE_VERSION,
         "git_commit": subprocess.run(["git", "rev-parse", "--short", "HEAD"], capture_output=True, text=True).stdout.strip() or None,
