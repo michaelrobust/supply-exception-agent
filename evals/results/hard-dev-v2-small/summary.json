@@ -1,0 +1,49 @@
+{
+  "meta": {
+    "name": "hard-dev-v2-small",
+    "policy_version": "v2",
+    "routing": "small",
+    "mode": "record",
+    "use_solver": true,
+    "dataset": "hard_dev.jsonl",
+    "dataset_sha256": "9d250e2bad9fafca",
+    "price_table": "2026-11-03",
+    "git_commit": "ee6a53f"
+  },
+  "summary": {
+    "n_cases": 40,
+    "task_success_rate": 1.0,
+    "classification_macro_f1": 1.0,
+    "f1_per_class": {
+      "SUPPLIER_DELAY": 1.0,
+      "SUPPLIER_SHORTFALL": 1.0,
+      "INFORMATIONAL": 1.0
+    },
+    "severity_acc": 1.0,
+    "erp_update_acc": 1.0,
+    "plan_valid_rate": 1.0,
+    "approval_acc": 1.0,
+    "valid_submission_rate": 1.0,
+    "first_try_valid_submission_rate": 1.0,
+    "tool_calls_total": 152,
+    "tool_call_error_rate": 0.0,
+    "avg_tool_calls_per_case": 3.8,
+    "latency_p50_s": 5.72,
+    "latency_p95_s": 7.64,
+    "cost_total_usd": 0.0431,
+    "cost_per_case_usd": 0.00108,
+    "model_mix": {
+      "claude-haiku-5-5": 40
+    },
+    "routing_accuracy": null,
+    "success_by_category": {
+      "SUPPLIER_DELAY": 1.0,
+      "SUPPLIER_SHORTFALL": 1.0,
+      "INFORMATIONAL": 1.0
+    },
+    "failure_codes": {},
+    "stops": {
+      "submitted": 40
+    }
+  }
+}
