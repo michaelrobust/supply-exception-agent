@@ -113,3 +113,15 @@ make report     # rebuild RESULTS.md
 - Neither codebase is vendored: τ²-bench's model layer depends on LiteLLM (compromised in a March 2026
   supply-chain attack) and OptiGuide's examples need a commercial Gurobi licence, so the patterns were
   re-implemented on the Anthropic SDK and OR-Tools.
+
+## Related projects
+
+One principle across all four: the LLM turns unstructured input (emails, questions, sales notes) into
+typed, validated structure; solvers and ML models compute the numbers; deterministic evals decide what ships.
+
+- [supply-exception-agent](https://github.com/michaelrobust/supply-exception-agent) - tool-using agent: supplier emails -> approval-ready PO/TO plans (OR-Tools MILP)
+- [agent-eval-harness](https://github.com/michaelrobust/agent-eval-harness) - versioned prompts, golden sets, failure registry and CI promotion gate
+- [demand-forecast-sop](https://github.com/michaelrobust/demand-forecast-sop) - quantile demand forecasting with LLM-structured sales intelligence
+- [whatif-planner](https://github.com/michaelrobust/whatif-planner) - natural-language what-if scenarios on a production & distribution LP
+
+License: MIT
